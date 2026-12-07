@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J&T Cargo DC – PDA, Radio and High-Value Log</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..700;1,700..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body class="auth-locked">
+<!-- ===== LOADING SCREEN =====
+     Animated J&T Cargo truck driving along a road while the app starts.
+     Shows the status text, then the truck drives off and the screen wipes to the login.
+     Styles: styles.css "LOADING SCREEN". Logic: app.js boot(). -->
+<div id="loader" class="loader" role="status" aria-live="polite">
+ <div class="ld-scene">
+  <div class="ld-city" aria-hidden="true"></div>
+  <div class="ld-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ld-truck">
+   <svg viewBox="0 0 420 162" role="img" aria-label="J&amp;T Cargo truck">
+    <path d="M404 104 L470 78 V138 L404 124Z" fill="#fff" opacity=".1"/>
+    <g class="ld-body">
+     <rect x="8" y="122" width="392" height="10" rx="3" fill="#0a1a10"/>
+     <rect x="0" y="16" width="270" height="108" rx="7" fill="#fff"/>
+     <path d="M0 104H270V117a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7Z" fill="#0b6b1e"/>
+     <image href="assets/logo.png" x="36" y="34" width="198" height="52"/>
+     <rect x="270" y="96" width="9" height="22" fill="#0a1a10"/>
+     <rect x="284" y="20" width="7" height="38" rx="2" fill="#8da596"/>
+     <path d="M279 52H346Q361 52 369 66L399 94Q405 100 405 108V124H279Z" fill="#2f9e4a"/>
+     <path d="M291 62H343Q352 62 358 70L377 92H291Z" fill="#d4ecd9"/>
+     <rect x="279" y="106" width="126" height="6" fill="#fff" opacity=".85"/>
+     <circle cx="399" cy="103" r="4.5" fill="#ffe27a"/>
+     <rect x="396" y="116" width="12" height="8" rx="2" fill="#0a1a10"/>
+    </g>
+    <g class="ld-wheels">
+     <g transform="translate(52 141)"><g class="wheel"><circle r="19" fill="#0a1a10"/><circle r="9" fill="#9fb4a6"/><path d="M-9 0H9M0-9V9" stroke="#0a1a10" stroke-width="2.5"/></g></g>
+     <g transform="translate(98 141)"><g class="wheel"><circle r="19" fill="#0a1a10"/><circle r="9" fill="#9fb4a6"/><path d="M-9 0H9M0-9V9" stroke="#0a1a10" stroke-width="2.5"/></g></g>
+     <g transform="translate(318 141)"><g class="wheel"><circle r="19" fill="#0a1a10"/><circle r="9" fill="#9fb4a6"/><path d="M-9 0H9M0-9V9" stroke="#0a1a10" stroke-width="2.5"/></g></g>
+     <g transform="translate(374 141)"><g class="wheel"><circle r="19" fill="#0a1a10"/><circle r="9" fill="#9fb4a6"/><path d="M-9 0H9M0-9V9" stroke="#0a1a10" stroke-width="2.5"/></g></g>
+    </g>
+   </svg>
+  </div>
+  <div class="ld-road" aria-hidden="true"></div>
+ </div>
+ <p class="ld-text" id="ldText">Starting hub log</p>
+</div>
+
+<!-- ===== LOGIN =====
+     Dispatch-themed sign-in panel with the existing local session form.
+     Styles: styles.css "LOGIN". Logic: app.js "SIGN-IN AND SESSION". Users are listed in config.json. -->
+<section id="login" class="login" hidden aria-labelledby="loginTitle">
+ <div class="login-shell login-layout" id="loginPanel">
+  <aside class="login-visual" aria-label="J&T Cargo shift operations">
+   <div class="visual-brand">
+    <img src="assets/logo.png" alt="J&amp;T Cargo">
+    <span class="visual-status"><i aria-hidden="true"></i> Shift operations</span>
+   </div>
+   <div class="visual-copy">
+    <p class="visual-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9M9 20v-6h6v6"/></svg><span id="loginHub">J&amp;T Cargo Distribution Center</span></p>
+    <h2>Every handoff,<br>accounted for.</h2>
+    <p class="visual-description">Keep equipment moving and every shift in sync with one clear, reliable log.</p>
+   </div>
+   <div class="route-art" aria-hidden="true">
+    <svg viewBox="0 0 560 220" fill="none">
+     <path class="route-path" d="M38 166h112c38 0 42-74 82-74h64c38 0 42 57 81 57h141"/>
+     <circle class="route-node" cx="38" cy="166" r="10"/><circle class="route-node" cx="232" cy="92" r="10"/><circle class="route-node" cx="377" cy="149" r="10"/>
+     <g class="route-pin" transform="translate(472 110)">
+      <path d="M15 2.5a12 12 0 0 0-12 12c0 8.5 12 20 12 20s12-11.5 12-20a12 12 0 0 0-12-12Z"/><circle cx="15" cy="14.5" r="4"/>
+     </g>
+     <g class="route-package" transform="translate(208 66)">
+      <path d="m3 8 21-5 21 5-21 6L3 8Z"/><path d="M3 8v22l21 6 21-6V8M24 14v22M13 5l21 6"/>
+     </g>
+     <g class="route-truck" transform="translate(48 128)">
+      <path d="M2 5h24v20H2zM26 12h12l8 8v5H26z"/><path d="M31 13v7h11"/><circle cx="12" cy="28" r="4"/><circle cx="36" cy="28" r="4"/>
+     </g>
+    </svg>
+   </div>
+   <div class="service-types" aria-label="Equipment tracked">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4M10 18.5h4"/></svg>PDA devices</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="10" height="17" rx="2"/><path d="M10 2h4M10 9h4M12 14v4M17 8l3-3M7 8 4 5"/></svg>Radios</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 5-9-5Z"/><path d="M3 7v10l9 4 9-4V7M12 12v9"/></svg>High-value</span>
+   </div>
+  </aside>
+  <div class="login-card">
+   <div class="login-card-head">
+    <span class="secure-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>
+    <div><b>Secure sign in</b><span id="loginDate"></span></div>
+   </div>
+   <form id="loginForm" class="slip" novalidate>
+    <h1 id="loginTitle">Welcome back</h1>
+    <p class="slip-sub">Track shift issues for PDAs, radios, and high-value parcels.</p>
+    <div class="fld"><label class="icon-label" for="lu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Username</label><input id="lu" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div class="fld"><label class="icon-label" for="lp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password</label>
+     <div class="pw"><input id="lp" name="password" type="password" autocomplete="current-password"><button type="button" id="pwToggle" aria-pressed="false">Show</button></div></div>
+    <label class="chk"><input type="checkbox" id="lr"> Keep me signed in on this computer</label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="p go" type="submit" id="loginGo">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </form>
+   <p class="login-card-foot">Authorized shift personnel only</p>
+  </div>
+ </div>
+ <p class="login-note">Records stay in this browser. Sign out when you leave the station.</p>
+</section>
+
+<!-- ===== MAIN APP (visible only after sign-in) ===== -->
+<header class="top"><div class="brand"><img src="assets/logo.png" alt="J&T Cargo"><div><h1><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4-9 5-9-5Z"/><path d="M3 7v10l9 4 9-4V7M12 12v9M7.5 5l9 5"/></svg></span><span id="hub">J&amp;T Cargo Distribution Center</span></h1><p>Daily PDA, Radio and High-Value Parcel Log</p></div></div>
+<div class="top-right"><div class="who"><span id="whoName"></span><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.6 8.6 0 1 0 12 12Z"/></svg><span id="themeLabel">Dark mode</span></button><button type="button" id="signout">Sign out</button></div><div class="clock"><b id="clk"></b><span id="dt"></span></div></div></header>
+<nav class="tabs"><button data-t="dash" class="on">Dashboard</button><button data-t="issue">New Entry</button><button data-t="hist">History</button><button data-t="set">Backup and Settings</button></nav>
+<main>
+<section id="dash" class="tab on">
+ <div class="g" style="margin-bottom:16px">
+  <div class="kpi">PDA Today<b id="kp">0</b></div><div class="kpi">Radio Today<b id="kr">0</b></div>
+  <div class="kpi hv">High-Value Today<b id="kh">0</b></div><div class="kpi">Not Returned<b class="split" id="ko"></b></div>
+  <div class="kpi">Available<b class="split" id="ka"></b></div>
+ </div>
+ <div class="card"><h2 class="h2-legend">Last 7 Days<span class="legend"><i class="pda"></i>PDA<i class="rad"></i>Radio</span></h2><div class="bars" id="bars"></div></div>
+ <div class="card"><h2>Issued Today</h2><div class="sc"><table><thead><tr><th>Time</th><th>Name</th><th class="n">PDA</th><th class="n">Radio</th><th class="n">High-Value</th><th class="n">PDA Returned</th><th class="n">Radio Returned</th><th>Return Status</th></tr></thead><tbody id="today"></tbody></table></div><div class="empty" id="te">No items have been issued today.</div></div>
+ <div class="card"><h2>Most Frequent Collectors This Month</h2><div class="sc"><table><tbody id="top"></tbody></table></div></div>
+</section>
+
+<section id="issue" class="tab">
+ <div class="card"><h2>New Issue Entry</h2>
+  <p class="stock-info" id="stockInfo" role="status"></p>
+  <div class="r"><div><label for="fd">Date</label><input type="date" id="fd"></div>
+  <div><label for="fl">Team Leader Name</label><input id="fl" list="pl" autocomplete="off"></div>
+  <div><label for="fb">Issued By (Staff)</label><input id="fb" list="sl" autocomplete="off"></div></div>
+  <div class="r"><div><label for="fp">Number of PDAs</label><input class="num" type="number" id="fp" min="0" max="39" step="1" value="0"></div>
+  <div><label for="fr">Number of Radios</label><input class="num" type="number" id="fr" min="0" max="11" step="1" value="0"></div>
+  <div><label for="fh">High-Value Parcels</label><input class="num" type="number" id="fh" min="0" value="0"></div></div>
+  <div class="r"><div><label for="fv">PDA/Radio Device Numbers (optional, one per line)</label><textarea id="fv" rows="3"></textarea></div>
+  <div><label for="fw">High-Value Parcel Waybills (optional, one per line)</label><textarea id="fw" rows="3"></textarea></div></div>
+  <div class="r"><button class="p" id="sp">Save and Print Receipt</button><button id="so">Save Only</button></div>
+ </div>
+</section>
+
+<section id="hist" class="tab">
+ <div class="card"><h2>History</h2>
+  <div class="r" style="margin-top:0"><div><label for="hf">From</label><input type="date" id="hf"></div><div><label for="ht">To</label><input type="date" id="ht"></div>
+  <div><label for="hp">Name</label><input id="hp" list="pl" placeholder="All" autocomplete="off"></div><button id="hc">Clear</button><button id="csv">Export (CSV)</button></div>
+ </div>
+ <div class="card"><h2>Summary by Person</h2><div class="sc"><table><thead><tr><th>Name</th><th class="n">Days</th><th class="n">PDA</th><th class="n">Radio</th><th class="n">High-Value</th><th>Last Issued</th></tr></thead><tbody id="ps"></tbody></table></div></div>
+ <div class="card"><h2>All Records</h2><div class="sc"><table><thead><tr><th>Date</th><th>Time</th><th>Name</th><th class="n">PDA</th><th class="n">Radio</th><th class="n">High-Value</th><th class="n">PDA Returned</th><th class="n">Radio Returned</th><th>Device Numbers</th><th>Issued By</th><th>Return Status</th><th></th></tr></thead><tbody id="hr"></tbody><tfoot id="hft"></tfoot></table></div><div class="empty" id="he" hidden>No records match the selected filters.</div></div>
+</section>
+
+<section id="set" class="tab">
+ <!-- Change Password: saved in this browser only; overrides the password in config.json -->
+ <div class="card"><h2>Change Password</h2>
+  <form id="pwForm" autocomplete="off"><div class="r" style="margin-top:0">
+   <div><label for="cpOld">Current password</label><input id="cpOld" type="password" autocomplete="current-password"></div>
+   <div><label for="cpNew">New password (6+ characters)</label><input id="cpNew" type="password" autocomplete="new-password"></div>
+   <div><label for="cpNew2">Confirm new password</label><input id="cpNew2" type="password" autocomplete="new-password"></div>
+   <button class="p" type="submit">Save Password</button></div></form></div>
+ <div class="card"><h2>Backup (JSON)</h2><p>Data is saved in this computer's browser. Back up your records daily.</p>
+  <div class="r"><button class="p" id="ex">Export Backup (JSON)</button><button id="im">Import Backup</button><input type="file" id="imf" accept=".json" hidden></div></div>
+ <div class="card"><h2>Delete All Records</h2><p>This will permanently delete all records from this browser.</p><button class="d" id="clr">Delete All Records</button></div>
+</section>
+</main>
+<datalist id="pl"></datalist><datalist id="sl"></datalist>
+<dialog id="returnDialog" aria-labelledby="returnTitle">
+ <form id="returnForm">
+  <h2 id="returnTitle">Record Equipment Return</h2><p id="returnSummary"></p>
+  <div class="r"><div><label for="returnPda">PDAs returned</label><input id="returnPda" type="number" min="0" step="1" value="0"></div>
+  <div><label for="returnRadio">Radios returned</label><input id="returnRadio" type="number" min="0" step="1" value="0"></div></div>
+  <div class="r dialog-actions"><button type="button" id="cancelReturn">Cancel</button><button class="p" type="submit">Save Return</button></div>
+ </form>
+</dialog>
+<div id="toast" role="status"></div><div id="rc"></div>
+<script src="app.js"></script></body></html>
+     

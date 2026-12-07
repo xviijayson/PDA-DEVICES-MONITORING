@@ -1,0 +1,8 @@
+{
+  "hub": "J&T Cargo Distribution Center",
+  "leaders": ["Jeffrey Tan", "Jason Maranan", "Mark Kevin Gigantone", "Charles Ryan Arcinia", "Micko Barcelon", "Jovhet Delingon", "Angelo Buhat", "Sean Michael Dela Cruz", "Mark Robie Ramiscal", "Glenn Geronimo"],
+  "staff": ["Jayson", "Staff 2", "Cris Jan", "Jerwin", "Carl Johann", "Louie", "Argie", "Cathlyne", "John Dave"],
+  "users": [
+    { "username": "admin", "name": "Admin", "hash": "0845953cc10c557369dcdf9691c1acfeab99112a762d3213ca22298f48b31acf" }
+  ]
+}
